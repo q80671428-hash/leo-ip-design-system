@@ -18,6 +18,11 @@
 <p align="center">
   <img src="assets/leo-editorial-demo.jpg" alt="Leo 16:9 公众号概念隐喻配图：原始录屏一键聚焦成30秒大片" width="720" />
 </p>
+<p align="center">
+  <img src="assets/leo-wardrobe-w2-cafe.jpg" alt="Leo 锁脸换装实测：W2 咖啡馆复古翡翠绿针织开衫" width="240" />
+  &nbsp;&nbsp;
+  <img src="assets/leo-sticker-sheet-2x2.jpg" alt="Leo 2x2 微信表情包实测：稳了！/啥情况？/已老实/等我录屏" width="320" />
+</p>
 
 ---
 
@@ -79,6 +84,18 @@ cp -R ./leo-ip-design-system "${CODEX_HOME:-$HOME/.codex}/skills/leo-brand-desig
 <粘贴你的文章段落>
 ```
 
+### 用法 3：一键锁脸换装（不换人、不跑比例）
+
+```text
+使用 leo-brand-design skill 的换装系统（wardrobe-system.md），保持我的定版角色脸部、4.5-5 头身和个人符号不变，帮我换上 W2 咖啡馆复古翡翠绿针织开衫叠穿穿搭，手拿一杯咖啡。
+```
+
+### 用法 4：生成个人专属微信表情包（支持自动切图）
+
+```text
+使用 leo-brand-design skill 的表情包系统（sticker-pack-system.md），用我的定版头像生成一张 2×2 微信表情包四连卡（稳了！/ 啥情况？/ 已老实 / 等我录屏），并帮我切成 4 张 512x512 微信可用表情。
+```
+
 ---
 
 ## 仓库目录结构
@@ -95,8 +112,10 @@ leo-ip-design-system/
     ├── brand-dna-template.md          # 供其他人自定义个人 IP 的空白 Brand DNA 模板 + 4 套高饱和色板
     ├── leo-b1-preset.md               # Leo 官方 B1 定版完整设定（示范样例）
     ├── prompt-recipes.md              # 4 类实战 Prompt 模板（胸像 / 局部换装 / 单张全身 / 16:9 隐喻配图）
+    ├── wardrobe-system.md             # 锁脸换装系统（6 套叠穿衣橱预设 + 换装 Prompt + 质检清单）
+    ├── sticker-pack-system.md         # 表情包与贴纸系统（12 枚高频词库 + 1:1 / 2x2 模板 + 自动切图脚本）
     ├── anti-patterns.md               # 5 大视觉避坑对照表与质量验收清单
-    └── wechat-theme-tokens.md         # 将 IP 60/30/10 三色映射到公众号与社媒排版的变量规范
+    └── wechat-theme-tokens.md         # 公众号「画廊白墙法则」（排版与 IP 配色解耦防审疲）
 ```
 
 ---

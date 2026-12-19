@@ -1,13 +1,15 @@
 ---
 name: leo-brand-design
-description: 彩铅/蜡笔绘本风个人品牌 IP 设计与配图系统（内置 Leo B1 官方定版范例，同时支持任何人从零定制属于自己的 100% 原创个人卡通 IP）。覆盖：个人 IP 互动共创向导、高饱和印刷级 60/30/10 色板、4.5–5 头身成年青年创作者黄金比例控制、单张逐一全身定妆法、16:9 公众号概念隐喻配图与正文配色映射。
+description: 彩铅/蜡笔绘本风个人品牌 IP 设计、换装、表情包与文章配图全套系统（内置 Leo B1 官方定版范例，支持任何人从零定制原创个人 IP）。覆盖：个人 IP 互动共创向导、高饱和印刷级 60/30/10 色板、4.5–5 头身黄金比例控制、单张全身定妆法、锁脸换装系统（Wardrobe Swap）、微信表情包/贴纸生成与自动切图（Sticker Pack）、16:9 概念隐喻配图与画廊白墙排版原则。
 ---
 
 # 彩铅绘本风个人 IP 设计与配图系统 (`leo-ip-design-system`)
 
-> **双模式可用**：
+> **四模式可用**：
 > - **模式 A（创作者自用 / Leo 官方定版）**：直接复用 `references/leo-b1-preset.md` 与 `assets/` 中的定版底图，稳定产出头像、单张全身动作图、16:9 公众号概念隐喻配图与封面。
 > - **模式 B（任何人定制自己的原创个人 IP）**：按下方「5 步个人 IP 共创工作流」引导用户选出 100% 原创的彩色描边、高饱和叠穿穿搭、标志鞋履与个人符号，生成专属于自己的 `brand-dna.md` 和母版资产，**绝不撞脸、绝不抄袭他人 IP**。
+> - **模式 C（锁脸换装系统 / Wardrobe Swap）**：按 `references/wardrobe-system.md` 100% 锁死人脸、发型、彩色描边与 4.5–5 头身比例，一键切换季节/场景叠穿穿搭（保留个人符号如 `• REC` 胸针或 Timberland 大黄靴），换装绝不换人。
+> - **模式 D（微信表情包与贴纸系统 / Sticker Pack）**：按 `references/sticker-pack-system.md` 生成 1:1 单张精品表情或 2×2 四连表情卡（≤ 4 字手写中文梗字、纯白底），并提供一键无损切图至 `512×512` 微信自定义表情规格。
 
 ---
 
@@ -60,5 +62,7 @@ description: 彩铅/蜡笔绘本风个人品牌 IP 设计与配图系统（内�
 - `references/leo-b1-preset.md`：Leo 已定版 B1 完整设定与官方资产路径（示范样例 & Leo 日常出图直接调用）
 - `references/brand-dna-template.md`：供其他创作者复制改写的空白 Brand DNA 模板与 4 套高饱和原创色板
 - `references/prompt-recipes.md`：经实测打磨的 4 类英文生图 Prompt 模板（胸像 / 单张全身 / 局部换装微调 / 16:9 概念隐喻配图）
+- `references/wardrobe-system.md`：**换装系统**（6 套高饱和叠穿衣橱预设 + 锁脸换装英文 Prompt 模板 + 质检清单）
+- `references/sticker-pack-system.md`：**表情包与贴纸系统**（12 枚创作者高频梗词库 + 单张 / 2×2 四连 Prompt 模板 + 微信 `512×512` 自动切图脚本）
 - `references/anti-patterns.md`：5 大避坑对照表与质量验收清单
-- `references/wechat-theme-tokens.md`：将个人 IP 三色映射到公众号与社交媒体排版的配色规范
+- `references/wechat-theme-tokens.md`：公众号排版「画廊白墙法则」（反审美疲劳解耦原则与防变形规范）
