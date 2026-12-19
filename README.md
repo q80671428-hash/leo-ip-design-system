@@ -10,9 +10,13 @@
 > 穿搭与比例：翻领撞色工装夹克 + 奶油白内搭 T 恤 + 不卷边复古水洗牛仔裤 + Timberland 大黄靴（裤脚自然盖靴筒）+ **4.5–5 头身青年创作者黄金比例**
 
 <p align="center">
-  <img src="assets/leo-avatar-b1.jpg" alt="Leo 1:1 官方定版彩铅头像" width="320" />
-  &nbsp;&nbsp;
-  <img src="assets/leo-pose-wave.jpg" alt="Leo 3:4 官方全身定妆图" width="240" />
+  <img src="assets/leo-avatar-b1.jpg" alt="Leo 1:1 官方定版彩铅头像" width="210" />
+  <img src="assets/leo-pose-wave.jpg" alt="Leo 正面挥手全身定妆图" width="160" />
+  <img src="assets/leo-pose-viewfinder.jpg" alt="Leo 微侧身导演取景框全身图" width="160" />
+  <img src="assets/leo-pose-rec.jpg" alt="Leo 侧身按 REC 键动态全身图" width="160" />
+</p>
+<p align="center">
+  <img src="assets/leo-editorial-demo.jpg" alt="Leo 16:9 公众号概念隐喻配图：原始录屏一键聚焦成30秒大片" width="720" />
 </p>
 
 ---
