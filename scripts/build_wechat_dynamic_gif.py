@@ -44,10 +44,10 @@ def flood_remove_bg_rgba(im_rgb: Image.Image, dist_thresh: float = 34.0) -> Imag
     alpha[:3, :] = 0
     alpha[:, :3] = 0
     alpha[:, -3:] = 0
-    # Keep only the main character connected component (removes stray paper dust specks)
+    # Keep all meaningful foreground components (character + props like REC button), dropping tiny dust specks (< 120px)
     m = alpha > 128
     c_vis = np.zeros((h, w), dtype=bool)
-    best_pts = []
+    keep_pts = []
     for y in range(h):
         for x in range(w):
             if m[y, x] and not c_vis[y, x]:
@@ -57,10 +57,10 @@ def flood_remove_bg_rgba(im_rgb: Image.Image, dist_thresh: float = 34.0) -> Imag
                     for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
                         if 0 <= ny < h and 0 <= nx < w and m[ny, nx] and not c_vis[ny, nx]:
                             c_vis[ny, nx] = True; cq.append((ny, nx))
-                if len(pts) > len(best_pts):
-                    best_pts = pts
+                if len(pts) >= 120:
+                    keep_pts.extend(pts)
     alpha[:, :] = 0
-    for py, px in best_pts:
+    for py, px in keep_pts:
         alpha[py, px] = 255
     # Close open bottom tee/torso gap strictly inside character silhouette
     for y in range(int(h * 0.65), h):
