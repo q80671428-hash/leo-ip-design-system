@@ -96,6 +96,12 @@ cp -R ./leo-ip-design-system "${CODEX_HOME:-$HOME/.codex}/skills/leo-brand-desig
 使用 leo-brand-design skill 的表情包系统（sticker-pack-system.md），用我的定版头像生成一张 2×2 微信表情包四连卡（稳了！/ 啥情况？/ 已老实 / 等我录屏），并帮我切成 4 张 512x512 微信可用表情。
 ```
 
+### 用法 5：生成零穿帮原生 2D 动图与微信动态表情包（透明底 GIF ≤ 500 KB）
+
+```text
+使用 leo-brand-design skill 的原生 2D 动图系统（animated-sticker-system.md），用我带完整袖口的定版全身图做 9:16 首尾帧生成无缝循环 2D 动画，并用 scripts/build_wechat_dynamic_gif.py 编译成 240x240 透明底带白边的微信动态表情 GIF。
+```
+
 ---
 
 ## 仓库目录结构
@@ -113,9 +119,13 @@ leo-ip-design-system/
     ├── leo-b1-preset.md               # Leo 官方 B1 定版完整设定（示范样例）
     ├── prompt-recipes.md              # 4 类实战 Prompt 模板（胸像 / 局部换装 / 单张全身 / 16:9 隐喻配图）
     ├── wardrobe-system.md             # 锁脸换装系统（6 套叠穿衣橱预设 + 换装 Prompt + 质检清单）
-    ├── sticker-pack-system.md         # 表情包与贴纸系统（12 枚高频词库 + 1:1 / 2x2 模板 + 自动切图脚本）
+    ├── sticker-pack-system.md         # 微信静态表情包系统（12 枚高频词库 + 1:1 / 2x2 模板）
+    ├── animated-sticker-system.md     # 原生 2D 动图与微信动态表情包系统（9:16 完整袖口首尾帧规范）
     ├── anti-patterns.md               # 5 大视觉避坑对照表与质量验收清单
     └── wechat-theme-tokens.md         # 公众号「画廊白墙法则」（排版与 IP 配色解耦防审疲）
+└── scripts/
+    ├── build_wechat_sticker_pack.py   # 一键编译微信 16 枚静态表情开放平台全套透明底提审包
+    └── build_wechat_dynamic_gif.py    # 一键将 Flow MP4 编译为 240x240 透明底白边微信动态 GIF (<=500KB)
 ```
 
 ---

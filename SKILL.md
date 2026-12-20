@@ -5,11 +5,12 @@ description: 彩铅/蜡笔绘本风个人品牌 IP 设计、换装、表情包�
 
 # 彩铅绘本风个人 IP 设计与配图系统 (`leo-ip-design-system`)
 
-> **四模式可用**：
+> **五模式可用**：
 > - **模式 A（创作者自用 / Leo 官方定版）**：直接复用 `references/leo-b1-preset.md` 与 `assets/` 中的定版底图，稳定产出头像、单张全身动作图、16:9 公众号概念隐喻配图与封面。
 > - **模式 B（任何人定制自己的原创个人 IP）**：按下方「5 步个人 IP 共创工作流」引导用户选出 100% 原创的彩色描边、高饱和叠穿穿搭、标志鞋履与个人符号，生成专属于自己的 `brand-dna.md` 和母版资产，**绝不撞脸、绝不抄袭他人 IP**。
 > - **模式 C（锁脸换装系统 / Wardrobe Swap）**：按 `references/wardrobe-system.md` 100% 锁死人脸、发型、彩色描边与 4.5–5 头身比例，一键切换季节/场景叠穿穿搭（保留个人符号如 `• REC` 胸针或 Timberland 大黄靴），换装绝不换人。
-> - **模式 D（微信表情包与贴纸系统 / Sticker Pack）**：按 `references/sticker-pack-system.md` 生成 1:1 单张精品表情或 2×2 四连表情卡（≤ 4 字手写中文梗字、纯白底），并提供一键无损切图至 `512×512` 微信自定义表情规格。
+> - **模式 D（微信静态表情包系统 / Static Sticker Pack）**：按 `references/sticker-pack-system.md` 生成 1:1 单张精品表情或 2×2 四连表情卡，配合 `scripts/build_wechat_sticker_pack.py` 一键输出微信开放平台 16 枚全套透明底提审包（主图/缩略图/封面/图标/横幅）。
+> - **模式 E（原生手绘 2D 动图与微信动态表情包 / Animated Sticker Pack）**：按 `references/animated-sticker-system.md` 使用「带完整袖口/纽扣的定版全身图」作为 9:16 首尾帧（Start Frame == End Frame）驱动 Veo 3.1 / Omni Flash 生成零穿帮无缝循环 2D 动画，再用 `scripts/build_wechat_dynamic_gif.py` 一键编译为微信 `240×240` 透明底白边动态表情 GIF（`≤ 500 KB`）。
 
 ---
 
@@ -63,6 +64,7 @@ description: 彩铅/蜡笔绘本风个人品牌 IP 设计、换装、表情包�
 - `references/brand-dna-template.md`：供其他创作者复制改写的空白 Brand DNA 模板与 4 套高饱和原创色板
 - `references/prompt-recipes.md`：经实测打磨的 4 类英文生图 Prompt 模板（胸像 / 单张全身 / 局部换装微调 / 16:9 概念隐喻配图）
 - `references/wardrobe-system.md`：**换装系统**（6 套高饱和叠穿衣橱预设 + 锁脸换装英文 Prompt 模板 + 质检清单）
-- `references/sticker-pack-system.md`：**表情包与贴纸系统**（12 枚创作者高频梗词库 + 单张 / 2×2 四连 Prompt 模板 + 微信 `512×512` 自动切图脚本）
+- `references/sticker-pack-system.md`：**静态表情包系统**（12 枚创作者高频梗词库 + 单张 / 2×2 四连模板 + `scripts/build_wechat_sticker_pack.py` 微信 16 枚透明底提审打包脚本）
+- `references/animated-sticker-system.md`：**原生 2D 动图与微信动态表情包系统**（完整袖口 9:16 首尾帧无缝循环规范 + `scripts/build_wechat_dynamic_gif.py` 透明底白边动态 GIF 编译脚本）
 - `references/anti-patterns.md`：5 大避坑对照表与质量验收清单
 - `references/wechat-theme-tokens.md`：公众号排版「画廊白墙法则」（反审美疲劳解耦原则与防变形规范）
