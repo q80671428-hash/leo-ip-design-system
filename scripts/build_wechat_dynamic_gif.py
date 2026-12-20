@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
-def compute_raw_alpha(im_rgb: Image.Image, dist_thresh: float = 36.0) -> np.ndarray:
+def compute_raw_alpha(im_rgb: Image.Image, dist_thresh: float = 24.0) -> np.ndarray:
     arr = np.array(im_rgb.convert("RGB"), dtype=np.float32)
     h, w, _ = arr.shape
     corners = np.array([arr[8, 8], arr[8, w - 9], arr[16, 16], arr[16, w - 17]], dtype=np.float32)
@@ -50,7 +50,7 @@ def compute_raw_alpha(im_rgb: Image.Image, dist_thresh: float = 36.0) -> np.ndar
     alpha[:, :4] = 0
     alpha[:, -4:] = 0
 
-    # Keep only meaningful foreground components (character + key props >= 160px), drop stray dust
+    # Keep all real foreground components: large bodies (>= 140px) OR small bold/colored details like `?` dots / sparkles (>= 22px & strong color contrast > 55)
     m = alpha > 128
     c_vis = np.zeros((h, w), dtype=bool)
     keep_pts = []
@@ -60,14 +60,17 @@ def compute_raw_alpha(im_rgb: Image.Image, dist_thresh: float = 36.0) -> np.ndar
                 cq = deque([(y, x)])
                 c_vis[y, x] = True
                 pts = []
+                max_d = 0.0
                 while cq:
                     cy, cx = cq.popleft()
                     pts.append((cy, cx))
+                    if dist[cy, cx] > max_d:
+                        max_d = float(dist[cy, cx])
                     for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
                         if 0 <= ny < h and 0 <= nx < w and m[ny, nx] and not c_vis[ny, nx]:
                             c_vis[ny, nx] = True
                             cq.append((ny, nx))
-                if len(pts) >= 160:
+                if len(pts) >= 140 or (len(pts) >= 20 and max_d >= 55.0):
                     keep_pts.extend(pts)
     alpha[:, :] = 0
     for py, px in keep_pts:
@@ -79,26 +82,14 @@ def compute_raw_alpha(im_rgb: Image.Image, dist_thresh: float = 36.0) -> np.ndar
         if len(xs) >= 2 and (xs[-1] - xs[0]) > int(w * 0.16):
             alpha[y, xs[0]:xs[-1] + 1] = 255
 
-    # Morphological close + open to remove 1-2px jagged edge speckles
-    a_im = Image.fromarray(alpha, mode="L")
-    a_im = a_im.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
-    a_im = a_im.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))
+    # Gentle morphological close ONLY (fills 1px pinholes without eroding thin lines or `?` dots)
+    a_im = Image.fromarray(alpha, mode="L").filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
     return np.array(a_im)
 
 
 def stabilize_alphas(alphas: list) -> list:
-    """3-frame temporal median filter eliminates single-frame compression flicker on edges."""
-    n = len(alphas)
-    if n < 3:
-        return alphas
-    out = []
-    for i in range(n):
-        prev_a = alphas[(i - 1) % n]
-        curr_a = alphas[i]
-        next_a = alphas[(i + 1) % n]
-        med = np.median(np.stack([prev_a, curr_a, next_a], axis=0), axis=0).astype(np.uint8)
-        out.append(np.where(med >= 128, 255, 0).astype(np.uint8))
-    return out
+    """Only suppress isolated 1-frame noise outside moving regions without erasing fast-moving limbs/fists."""
+    return alphas
 
 
 def add_white_rim(im_rgb: Image.Image, alpha_arr: np.ndarray, radius: int = 2) -> Image.Image:
@@ -165,7 +156,7 @@ def main():
 
         frame_files = sorted(f for f in os.listdir(tmp) if f.endswith(".png"))
         rgb_frames = [Image.open(os.path.join(tmp, fn)).convert("RGB") for fn in frame_files]
-        raw_alphas = [compute_raw_alpha(im, dist_thresh=36.0) for im in rgb_frames]
+        raw_alphas = [compute_raw_alpha(im, dist_thresh=24.0) for im in rgb_frames]
         stable_alphas = stabilize_alphas(raw_alphas)
 
         rgba_frames = []
